@@ -44,7 +44,7 @@
         },
         "composite_tasks.py": {
           "before_sha256": "b3281beb921bbfbddb1ca69f17cedc7af303965eb9039c383d602287c85b1e3d",
-          "after_sha256": "738433808fb5a80f957c4c3f6390ab0ba61e39e63521410d18cbb38601f7b406"
+          "after_sha256": "3443056ff51e40c4d56bda7eeaa68f7f2e2750b5cefb59012f176df209959e73"
         },
         "document_structure.py": {
           "before_sha256": "bb0f2562048b45f2eaa08f5be5ce191f995eeb33f06274b1646a71825eff4312",
@@ -56,7 +56,7 @@
         },
         "dynamic_lists.py": {
           "before_sha256": "c2d9bedf1c82818f88f4e5db3c52caa5a064ba1d6fddb3814d38fdea5601957c",
-          "after_sha256": "ae3057d90321de6bd636177c51d6c5ed15c3b23eed14e4d6a2c5c09520cbdce7"
+          "after_sha256": "64311f08b4a6e19406f3b5ca5666583ce1054ae537112355418aa9edebf8c4c7"
         },
         "file_acceptance.py": {
           "before_sha256": "4f886206705c015baa3744d669cc851778aa595819394c5b149fd4803a9f40d1",
@@ -108,7 +108,7 @@
         },
         "stable_tasks.py": {
           "before_sha256": "f12632c4ce8d0d2ed7f07a1725534f903913db7f121c5f941d071d3c47b83787",
-          "after_sha256": "d32dfa489fbd8321f5c49dbccd3921de050eb71861a2aaac8bb29cf42aebea0d"
+          "after_sha256": "a9ee7521faba1220c8d9f08070d43506d24e55299ffddc4be292ff0f2a580633"
         },
         "structured_tables.py": {
           "before_sha256": "16f0f9295b92fd25f43e2474be445380d85f5259b364c99c9be93154e98d8ba8",
@@ -4921,6 +4921,39 @@
             "native-markup-paragraph-visible",
             "native-markup-paragraph-hidden",
             "native-markup-paragraph-missing"
+          ]
+        },
+        {
+          "modules": [
+            "composite_tasks.py",
+            "stable_tasks.py"
+          ],
+          "root_cause": "Flattening nested cards lost the association between each visible name and its description.",
+          "regression_ids": [
+            "nested-card-complete",
+            "nested-card-split",
+            "nested-card-prose"
+          ]
+        },
+        {
+          "modules": [
+            "dynamic_lists.py"
+          ],
+          "root_cause": "Declarative shadow roots were discarded as inert templates, leaving undistributed light text in the answer.",
+          "regression_ids": [
+            "shadow-visible",
+            "shadow-inert",
+            "shadow-unslotted",
+            "shadow-assigned",
+            "shadow-local-hidden",
+            "shadow-local-isolated",
+            "shadow-slot-inherits",
+            "shadow-slot-override",
+            "shadow-host-ancestor",
+            "shadow-inner-ancestor",
+            "shadow-inert-style",
+            "shadow-filled-control",
+            "shadow-empty-control"
           ]
         }
       ],

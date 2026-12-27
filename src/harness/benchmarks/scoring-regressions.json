@@ -2,6 +2,455 @@
   "schema_version": 1,
   "cases": [
     {
+      "id": "shadow-host-ancestor",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div class=\"outer\"><template shadowrootmode=\"open\"><style>.outer .label {display:none}</style><span class=\"label\">readable</span></template></div></body></html>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "shadow-inner-ancestor",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-positive",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><style>.outer .label {display:none}</style><div class=\"outer\"><span class=\"label\">readable</span></div></template></div></body></html>",
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
+      "id": "shadow-inert-style",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><template><style>.label {display:none}</style></template><span class=\"label\">readable</span></template></div></body></html>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "shadow-filled-control",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-positive",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        },
+        "source_benchmark": {
+          "stable_annotation": {
+            "stable_fields": [
+              "task_related_visible_page_text"
+            ]
+          }
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><slot name=\"action\">readable</slot></template><button slot=\"action\">Action</button></div></body></html>",
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
+      "id": "shadow-empty-control",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        },
+        "source_benchmark": {
+          "stable_annotation": {
+            "stable_fields": [
+              "task_related_visible_page_text"
+            ]
+          }
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><slot name=\"action\">readable</slot></template></div></body></html>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "shadow-local-hidden",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-positive",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><style>.secret {display:none}</style><p class=\"secret\">readable</p></template></div></body></html>",
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
+      "id": "shadow-local-isolated",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><style>.secret {display:none}</style><p class=\"secret\">other</p></template></div><div><template shadowrootmode=\"open\"><p class=\"secret\">readable</p></template></div></body></html>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "shadow-slot-inherits",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-positive",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        },
+        "source_benchmark": {
+          "mode": "ranked_domain_homepage"
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><slot style=\"visibility:hidden\"></slot></template><span style=\"display:block\">readable</span></div></body></html>",
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
+      "id": "shadow-slot-override",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        },
+        "source_benchmark": {
+          "mode": "ranked_domain_homepage"
+        }
+      },
+      "artifact": "<html><body><p>Header</p><div><template shadowrootmode=\"open\"><slot style=\"visibility:hidden\"></slot></template><span style=\"visibility:visible\">readable</span></div></body></html>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "nested-card-prose",
+      "failure_mode": "false-negative",
+      "category": "answer-surface",
+      "root_cause": "Flattening nested cards loses field ownership. Each visible title must pair with its own description.",
+      "case": {
+        "url": "https://example.test/trees",
+        "task_kind": "body",
+        "composite_acceptance": {
+          "version": 1,
+          "groups": [
+            {
+              "id": "trees",
+              "kind": "name_description",
+              "minimum_records": 2
+            }
+          ]
+        }
+      },
+      "artifact": "<main><div class=\"card\"><h2 class=\"title\">Cedar</h2><p>Evergreen tree.</p></div><div class=\"card\"><h2 class=\"title\">Birch</h2><p>Pale bark.</p></div></main>",
+      "metadata": {
+        "answer_format": "html"
+      },
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "shadow-visible",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<main><p>Header</p><x-card><template shadowrootmode=\"open\"><p>readable</p></template></x-card></main>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "shadow-inert",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-positive",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<main><p>Header</p><x-card><template><p>readable</p></template></x-card></main>",
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
+      "id": "shadow-unslotted",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-positive",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<main><p>Header</p><x-card>readable<template shadowrootmode=\"closed\">empty</template></x-card></main>",
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
+      "id": "shadow-assigned",
+      "category": "answer-surface",
+      "root_cause": "Rendered declarative shadow content was discarded as an inert template. Only the composed tree supplies visible text.",
+      "failure_mode": "false-negative",
+      "case": {
+        "url": "https://example.test/catalog",
+        "task_kind": "body",
+        "min_content_chars": 1,
+        "acceptance_contract": {
+          "version": 1,
+          "schema": "body_text",
+          "minimum_records": 0,
+          "stable_text_anchors": [
+            {
+              "id": "word",
+              "alternatives": [
+                "readable"
+              ]
+            }
+          ]
+        }
+      },
+      "artifact": "<style>.wrapper { display:none }</style><main><p>Header</p><x-card><b slot=\"label\">readable</b><template shadowrootmode=\"open\"><div class=\"wrapper\"><slot name=\"label\"></slot></div></template></x-card></main>",
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "nested-card-complete",
+      "failure_mode": "false-negative",
+      "category": "answer-surface",
+      "root_cause": "Flattening nested cards loses field ownership. Each visible title must pair with its own description.",
+      "case": {
+        "url": "https://example.test/trees",
+        "task_kind": "body",
+        "composite_acceptance": {
+          "version": 1,
+          "groups": [
+            {
+              "id": "trees",
+              "kind": "name_description",
+              "minimum_records": 2
+            }
+          ]
+        }
+      },
+      "artifact": "<main><div class=\"card\"><div><span class=\"item-title\">Cedar</span></div><div class=\"item-subtitle\">Evergreen tree</div></div><div class=\"card\"><div class=\"item-title\">Birch</div><div class=\"item-subtitle\">Pale bark</div></div></main>",
+      "metadata": {
+        "answer_format": "html"
+      },
+      "ok": true,
+      "expected_task_pass": true
+    },
+    {
+      "id": "nested-card-split",
+      "failure_mode": "false-positive",
+      "category": "answer-surface",
+      "root_cause": "Flattening nested cards loses field ownership. Each visible title must pair with its own description.",
+      "case": {
+        "url": "https://example.test/trees",
+        "task_kind": "body",
+        "composite_acceptance": {
+          "version": 1,
+          "groups": [
+            {
+              "id": "trees",
+              "kind": "name_description",
+              "minimum_records": 2
+            }
+          ]
+        }
+      },
+      "artifact": "<main><div class=\"card\"><div><span class=\"item-title\">Cedar</span></div><div class=\"item-subtitle\">Evergreen tree</div></div><div class=\"card\"><div class=\"item-title\">Birch</div></div><div class=\"card\"><div class=\"item-subtitle\">Pale bark</div></div></main>",
+      "metadata": {
+        "answer_format": "html"
+      },
+      "ok": true,
+      "expected_task_pass": false
+    },
+    {
       "id": "native-markup-paragraph-visible",
       "failure_mode": "false-negative",
       "category": "format-normalization",

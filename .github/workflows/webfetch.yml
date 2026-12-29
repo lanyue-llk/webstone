@@ -1,0 +1,70 @@
+name: Benchmark comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Reviewed benchmark image pinned by SHA-256 digest
+        required: true
+        type: string
+      mode:
+        description: Run a diagnostic sample or the full suite
+        type: choice
+        options: [smoke, full]
+        default: smoke
+      upload_evidence:
+        description: Publish raw evidence to GitHub when the runner has no managed storage
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref_type == 'branch'
+    runs-on: ${{ vars.BENCHMARK_RUNNER_PREFIX && format('{0}-{1}-{2}', vars.BENCHMARK_RUNNER_PREFIX, github.run_id, github.run_attempt) || 'ubuntu-24.04' }}
+    timeout-minutes: 110
+    outputs:
+      providers: ${{ steps.discover.outputs.providers }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Discover providers offline
+        id: discover
+        timeout-minutes: 100
+        env:
+          IMAGE: ${{ inputs.image }}
+        run: bash scripts/benchmark-ci.sh plan
+
+  measure:
+    needs: plan
+    name: Measure (${{ matrix.provider }})
+    runs-on: ${{ vars.BENCHMARK_RUNNER_PREFIX && format('{0}-{1}-{2}', vars.BENCHMARK_RUNNER_PREFIX, github.run_id, github.run_attempt) || 'ubuntu-24.04' }}
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        provider: ${{ fromJSON(needs.plan.outputs.providers) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run one provider and archive its evidence
+        id: collect
+        timeout-minutes: 100
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          IMAGE: ${{ inputs.image }}
+          MODE: ${{ inputs.mode }}
+        run: bash scripts/benchmark-ci.sh measure
+      - name: Publish opted-in evidence
+        if: ${{ !cancelled() && inputs.upload_evidence && steps.collect.outputs.archive != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-${{ github.run_attempt }}-${{ matrix.provider }}
+          path: ${{ steps.collect.outputs.archive }}
+          if-no-files-found: error
+          compression-level: 0

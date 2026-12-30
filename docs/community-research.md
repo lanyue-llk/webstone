@@ -1,12 +1,12 @@
-# Researching Webstone Community
+# Community research
 
 Copy the prompt below into a research assistant with web access. Use today's
-date unless you need a historical cutoff. The [community table](../README.md#webstone-community)
+date unless you need a historical cutoff. The [community table](../README.md#community)
 is a starting point. The search requires no Webstone installation or site build.
 
 ```text
 Find public work that uses Webstone or cites LexBench through [YYYY-MM-DD].
-Read the previous Webstone Community table and note its cutoff. Search for
+Read the previous community table and note its cutoff. Search for
 changes since then and for earlier work the table missed.
 
 Search GitHub code, commits, issues and pull requests, Google, X, Hugging Face,
